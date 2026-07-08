@@ -137,7 +137,7 @@ export const projects = [
     ],
     // TODO: Replace with your actual repository URL once published, e.g.
     // "https://github.com/subhaschand/skgdp"
-    githubUrl: null as string | null,
+    githubUrl: "https://github.com/subhaschand/SKGDS-project",
     liveUrl: null as string | null,
     featured: true,
   },
@@ -261,7 +261,7 @@ export const navLinks = [
 ];
 
 export const siteConfig = {
-  url: "https://subashchandra.dev", // TODO: replace with your real deployed domain
+  url: "https://subashchandra-portfolio.vercel.app/", // TODO: replace with your real deployed domain
   title: "Subashchandra — Java Backend Developer",
   description:
     "Portfolio of Subashchandra, a Java backend developer specializing in Spring Boot, REST APIs, and full-stack web development with React, MySQL, and MongoDB.",
