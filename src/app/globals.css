@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-base-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base-bg text-ink font-body antialiased;
+    background-image: radial-gradient(
+        60rem 40rem at 85% -10%,
+        rgba(124, 158, 255, 0.10),
+        transparent 60%
+      ),
+      radial-gradient(50rem 30rem at -10% 20%, rgba(245, 166, 35, 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent-blue/30 text-white;
+  }
+
+  /* Visible keyboard focus, respected everywhere */
+  :focus-visible {
+    outline: 2px solid theme("colors.accent.blue");
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-base-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-base-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.accent.blue");
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+
+  .glass-panel {
+    @apply bg-base-surface/60 backdrop-blur-xl border border-base-border rounded-2xl;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-accent-blue;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent-blue px-5 py-2.5 text-sm font-medium text-base-bg
+      transition-all duration-300 hover:shadow-[0_0_28px_rgba(124,158,255,0.45)] hover:-translate-y-0.5
+      focus-visible:outline-offset-4 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-base-border bg-base-surface/50 px-5 py-2.5
+      text-sm font-medium text-ink transition-all duration-300 hover:border-accent-blue/50 hover:text-white
+      hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-accent-blue/40;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-blue via-accent-blue to-accent-amber bg-clip-text text-transparent;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  }
+}
+
+/* Respect reduced-motion preferences across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
